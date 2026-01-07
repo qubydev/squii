@@ -12,9 +12,9 @@ export default async function Layout({ children }: Readonly<{ children: React.Re
   }
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={false}>
       <AppSidebar />
-      <main>
+      <main className="flex-1">
         {children}
       </main>
     </SidebarProvider>

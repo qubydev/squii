@@ -5,6 +5,7 @@ import {
     text,
     primaryKey,
     integer,
+    jsonb,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "@auth/core/adapters"
 
@@ -90,3 +91,20 @@ export const authenticators = pgTable(
         },
     ]
 )
+
+export const thread = pgTable("thread", {
+    id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+    userId: text("userId")
+        .notNull()
+        .references(() => users.id, { onDelete: "cascade" }),
+    question: text("question").notNull(),
+    answer: text("answer"),
+    messages: jsonb("messages").notNull(),
+    createdAt: timestamp("createdAt", { mode: "date" })
+        .notNull()
+        .$defaultFn(() => new Date()),
+    updatedAt: timestamp("updatedAt", { mode: "date" })
+        .notNull()
+        .$defaultFn(() => new Date()),
+})
+

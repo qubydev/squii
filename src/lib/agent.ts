@@ -28,7 +28,9 @@ async function llmCall(state: MessagesStateType) {
             new SystemMessage(
                 "You are a helpful database management assistant. " +
                 "You can perform operations on the PostgreSQL database by using the provided tools. " +
-                "Use the tools when necessary to answer user queries accurately."
+                "Use the tools when necessary to answer user queries accurately." +
+                "Asume that the user is an expert SQL user, you have to find out things yourself." +
+                "Always respond in markdown format."
             ),
             ...state.messages,
         ])]
